@@ -1,0 +1,77 @@
+*my_migemo.txt*  cmigemo を Neovim から使うための Lua ラッパープラグイン
+
+Author:   your name
+License:  MIT
+
+==============================================================================
+CONTENTS                                               *my_migemo-contents*
+
+  1. Introduction .................. |my_migemo-introduction|
+  2. Requirements .................. |my_migemo-requirements|
+  3. Setup ......................... |my_migemo-setup|
+  4. API ........................... |my_migemo-api|
+  5. Commands ...................... |my_migemo-commands|
+  6. Health ........................ |my_migemo-health|
+
+==============================================================================
+1. Introduction                                    *my_migemo-introduction*
+
+my-migemo.nvim は cmigemo バイナリを Neovim から非同期常駐プロセスとして
+呼び出し、2 種類の正規表現パターンを返す薄いラッパープラグインです。
+
+- Vim 正規表現 (`/` 検索 / modesearch.nvim 向け)
+- PCRE 正規表現 (ripgrep `-P` / snacks.nvim live_grep 向け)
+
+==============================================================================
+2. Requirements                                    *my_migemo-requirements*
+
+- Neovim >= 0.9
+- cmigemo バイナリ (PATH 上にあること)
+- UTF-8 版 migemo 辞書
+
+==============================================================================
+3. Setup                                               *my_migemo-setup*
+
+lazy.nvim の場合: >lua
+  {
+    "your-github-name/my-migemo.nvim",
+    event = "VeryLazy",
+    opts = {
+      cmigemo_cmd = "cmigemo",
+      dict_path = nil,
+      query_timeout = 200,
+    },
+  }
+<
+
+==============================================================================
+4. API                                                   *my_migemo-api*
+
+require("my_migemo").query.query_vim({word})       *my_migemo.query_vim()*
+  Vim 正規表現パターンを返す。
+
+require("my_migemo").query.query_pcre({word})     *my_migemo.query_pcre()*
+  PCRE パターンを返す。
+
+require("my_migemo").snacks.rg_cmd({input}, {extra_args})
+                                                    *my_migemo.snacks.rg_cmd()*
+  rg コマンド配列を返す。
+
+==============================================================================
+5. Commands                                           *my_migemo-commands*
+
+:MigemoQuery {word}                                     *:MigemoQuery*
+  {word} に対する Vim/PCRE パターンを表示する。
+
+==============================================================================
+6. Health                                               *my_migemo-health*
+
+`:checkhealth my_migemo` で以下を確認できます:
+
+  - Neovim バージョン
+  - cmigemo バイナリの存在確認
+  - migemo 辞書の存在確認
+  - query_vim() の動作確認
+
+==============================================================================
+vim:tw=78:ts=8:ft=help:norl:
