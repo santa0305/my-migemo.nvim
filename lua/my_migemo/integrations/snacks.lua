@@ -58,4 +58,10 @@ function M.picker_source()
 	}
 end
 
+function M.grep()
+	local Snacks = require("snacks")
+
+	Snacks.picker.pick(M.picker_source())
+end
+
 return M
