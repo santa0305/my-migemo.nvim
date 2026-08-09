@@ -1,12 +1,13 @@
 local M = {}
 
+M.query = require("my_migemo.core.query")
+
 function M.rg_cmd(input, extra_args)
 	if not input or input == "" then
 		return nil
 	end
 
-	local query = require("my_migemo.core.query")
-	local pat = query.query_pcre(input)
+	local pat = M.query.query_pcre(input)
 
 	if not pat or pat == "" then
 		return nil
