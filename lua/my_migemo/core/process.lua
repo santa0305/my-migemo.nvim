@@ -55,7 +55,6 @@ function Process:start()
 	})
 
 	if job_id <= 0 then
-		vim.notify("[my-migemo] cmigemo プロセスの起動に失敗しました", vim.log.levels.WARN)
 		self.job_id = nil
 		return false
 	end
