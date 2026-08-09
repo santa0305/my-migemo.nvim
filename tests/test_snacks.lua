@@ -56,4 +56,38 @@ T["snacks.rg_cmd()"]["builds rg command"] = function()
 	})
 end
 
+T["snacks.picker_source()"]["cmd returns rg command"] = function()
+	child.lua([[
+    local old = M.snacks.query.query_pcre
+
+    M.snacks.query.query_pcre = function()
+      return "(test-pattern)"
+    end
+
+    local src = M.snacks.picker_source()
+
+    _G.__cmd = src.cmd({
+      filter = {
+        search = "ka"
+      }
+    })
+
+    M.snacks.query.query_pcre = old
+  ]])
+
+	local cmd = child.lua_get("_G.__cmd")
+
+	eq(cmd, {
+		"rg",
+		"--no-heading",
+		"--with-filename",
+		"--line-number",
+		"--column",
+		"--smart-case",
+		"--color=never",
+		"-P",
+		"(test-pattern)",
+	})
+end
+
 return T
