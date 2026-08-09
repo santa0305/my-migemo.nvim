@@ -20,18 +20,17 @@ function Process.new(cmd, args)
 end
 
 function Process:_on_stdout(data)
-	for i, chunk in ipairs(data) do
-		if i == 1 then
-			self._buf = self._buf .. chunk
-		else
+	for _, chunk in ipairs(data) do
+		if chunk == "" then
 			if self._buf ~= "" then
 				self._result = self._buf
+				self._buf = ""
 			end
-			self._buf = chunk
+		else
+			self._buf = self._buf .. chunk
 		end
 	end
 end
-
 function Process:start()
 	if self.job_id and vim.fn.jobwait({ self.job_id }, 0)[1] == -1 then
 		return true
